@@ -1,0 +1,71 @@
+{
+  "name": "@wangchenran/festive-decor",
+  "version": "0.1.0",
+  "description": "手绘风格的节日装饰图层：圣诞雪夜与春节胡同，纯 Canvas 2D 绘制，可点击互动，零运行时依赖。",
+  "keywords": [
+    "canvas",
+    "react",
+    "christmas",
+    "spring-festival",
+    "chinese-new-year",
+    "decoration",
+    "snow",
+    "animation"
+  ],
+  "homepage": "https://wangchenran.github.io/festive-decor/",
+  "bugs": "https://github.com/wangchenran/festive-decor/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangchenran/festive-decor.git"
+  },
+  "author": "wangchenran <wangchenran@live.com>",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/festive-decor.cjs",
+  "module": "./dist/festive-decor.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/festive-decor.js",
+      "require": "./dist/festive-decor.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.9",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.3.4",
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

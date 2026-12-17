@@ -1,0 +1,31 @@
+node_modules/
+dist/
+dist-demo/
+*.log
+.DS_Store
+.vite/
+coverage/
+
+# 本地工具生成物（内含绝对路径和代码结构）
+.code-review-graph/
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+*.swp
+*.swo
+
+# 构建/检查缓存
+*.tsbuildinfo
+.eslintcache
+.cache/

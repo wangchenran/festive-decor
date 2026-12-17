@@ -1,0 +1,240 @@
+/*
+ * 两套底色。默认深色：圣诞的雪花、积雪、雪人都是白色系，靠淡蓝描边区分，
+ * 浅底上对比很弱；春节的红灯笼、朱红宫墙也是深底更出彩。
+ * 浅色那套留着是因为装饰原本就是为浅底的后台界面调的，接进自家项目前
+ * 可以先切过去看看在浅底上是什么样。
+ */
+:root {
+  --ink: #e9eef6;
+  --ink-soft: #97a4b6;
+  --line: rgba(255, 255, 255, 0.11);
+  --surface: #1a2332;
+  --surface-sunken: rgba(255, 255, 255, 0.06);
+  --accent: #5b9bf0;
+  --accent-ink: #0d1521;
+  --bg-top: #0e1725;
+  --bg-bottom: #1b2638;
+  --hairline: rgba(255, 255, 255, 0.18);
+  color-scheme: dark;
+}
+
+:root[data-bg='light'] {
+  --ink: #1b2330;
+  --ink-soft: #5b6676;
+  --line: #e2e6ec;
+  --surface: #ffffff;
+  --surface-sunken: #f1f4f8;
+  --accent: #2f6fd0;
+  --accent-ink: #ffffff;
+  --bg-top: #f7f9fb;
+  --bg-bottom: #eef2f6;
+  --hairline: #c4ccd6;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.2s;
+}
+
+.page {
+  max-width: 640px;
+  /* 底部留白给春节的胡同，不然面板会压在门楼上 */
+  margin: 0 auto;
+  padding: 64px 24px 340px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 32px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(5, 10, 18, 0.2), 0 8px 24px rgba(5, 10, 18, 0.18);
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switch button,
+.ghost {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.switch button:hover,
+.ghost:hover {
+  border-color: var(--hairline);
+}
+
+.switch button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.status code {
+  background: var(--surface-sunken);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.hint.inline {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.feature + .feature {
+  margin-top: 18px;
+}
+
+.feature h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.feature ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.feature li {
+  margin-bottom: 4px;
+}
+
+.feature li::marker {
+  color: var(--hairline);
+}
+
+/* --- demo 自己的弹窗：演示 modalSelector 换成非 antd 的选择器 ---
+   弹窗刻意保持浅色，不跟着页面切深色：积雪、宫墙这些装饰本来就是照着
+   白色弹窗调的（antd 的弹窗默认就是白的），深色弹窗上看到的不是真实效果 */
+.demo-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 13, 22, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  /* 必须高过场景的 zIndex（默认 100），不然雪会飘在弹窗前面 */
+  z-index: 1000;
+}
+
+.demo-modal {
+  /* 装饰要靠负的 top/left 探到上沿之外，所以这两条是必须的：
+     非 static 定位 + 不裁切溢出 */
+  position: relative;
+  overflow: visible;
+  background: #fff;
+  color: #1b2330;
+  border-radius: 10px;
+  padding: 22px 24px;
+  width: min(460px, 100%);
+  box-shadow: 0 16px 48px rgba(5, 10, 18, 0.4);
+}
+
+.demo-modal h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.demo-modal p {
+  margin: 0 0 18px;
+  color: #5b6676;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.demo-modal footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.demo-modal .ghost {
+  background: #f1f4f8;
+  border-color: #e2e6ec;
+  color: #1b2330;
+}
+
+.demo-modal .ghost:hover {
+  border-color: #c4ccd6;
+}
